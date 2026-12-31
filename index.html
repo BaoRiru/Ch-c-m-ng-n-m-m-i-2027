@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chúc Mừng Năm Mới 2027 - Happy New Year</title>
+  <title>Đếm Ngược Giao Thừa 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: radial-gradient(ellipse at bottom, #1b1538 0%, #090a1a 65%, #04040c 100%);
+      background: radial-gradient(ellipse at bottom, #161233 0%, #080918 65%, #03030a 100%);
       color: #ffffff;
       font-family: 'Montserrat', sans-serif;
       display: flex;
@@ -27,34 +27,35 @@
       user-select: none;
     }
 
-    /* Canvas pháo hoa toàn màn hình */
+    /* Canvas bầu trời sao & pháo hoa */
     #fireworksCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       z-index: 1;
+    }
+
+    body.celebrating #fireworksCanvas {
       cursor: crosshair;
     }
 
-    /* Nút điều khiển âm thanh góc phải */
+    /* Nút âm thanh góc phải */
     .controls-top {
       position: fixed;
       top: 20px;
       right: 20px;
       z-index: 10;
-      display: flex;
-      gap: 10px;
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 215, 0, 0.35);
       color: #ffd700;
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.25s ease;
@@ -66,28 +67,151 @@
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
     }
 
-    /* Thẻ nội dung chính (Glassmorphism) */
+    /* Khung chung */
     .container {
       position: relative;
       z-index: 5;
       width: 92%;
       max-width: 720px;
-      padding: 40px 28px;
+      padding: 42px 28px;
       border-radius: 28px;
       background: rgba(15, 16, 36, 0.55);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 0, 0.28);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 215, 0, 0.05);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(255, 215, 0, 0.04);
       text-align: center;
       margin: 70px 0 30px;
+    }
+
+    /* ========================================
+       GIAI ĐOẠN 1: CHỈ HIỆN ĐẾM NGƯỢC
+       ======================================== */
+    #waitingView {
+      display: block;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .wait-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: #ffe27a;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .wait-title {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 28px;
+      line-height: 1.4;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 215, 0, 0.26);
+      border-radius: 18px;
+      padding: 18px 8px;
+      box-shadow: inset 0 0 18px rgba(255, 215, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      color: #fff3b0;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+    }
+
+    .time-box small {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Hiệu ứng hồi hộp 10 giây cuối */
+    .final-countdown .time-box {
+      border-color: rgba(255, 90, 90, 0.85);
+      background: rgba(255, 70, 70, 0.14);
+      animation: urgentPulse 0.8s ease-in-out infinite;
+    }
+
+    .final-countdown .time-box span {
+      color: #ffd700;
+      text-shadow: 0 0 25px rgba(255, 100, 100, 0.8);
+    }
+
+    @keyframes urgentPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .wait-note {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.68);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .wait-note strong {
+      color: #ffe27a;
+    }
+
+    /* ========================================
+       GIAI ĐOẠN 2: HIỆN FULL ĐẦY ĐỦ KHI ĐÚNG GIỜ
+       ======================================== */
+    #celebrationView {
+      display: none;
+    }
+
+    #celebrationView.show {
+      display: block;
+      animation: revealFull 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes revealFull {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(25px);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
     }
 
     .date-badge {
       display: inline-block;
       padding: 6px 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 215, 0, 0.18), rgba(255, 87, 87, 0.18));
-      border: 1px solid rgba(255, 215, 0, 0.45);
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.2), rgba(255, 87, 87, 0.2));
+      border: 1px solid rgba(255, 215, 0, 0.5);
       color: #ffe27a;
       font-size: 0.85rem;
       letter-spacing: 2px;
@@ -97,22 +221,22 @@
 
     .subtitle {
       font-family: 'Dancing Script', cursive;
-      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-size: clamp(2.1rem, 5.5vw, 3.4rem);
       color: #ffd700;
-      text-shadow: 0 0 18px rgba(255, 215, 0, 0.6);
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.65);
       margin-bottom: 6px;
     }
 
     .year-title {
-      font-size: clamp(4.2rem, 14vw, 7.5rem);
+      font-size: clamp(4.2rem, 14vw, 7.6rem);
       font-weight: 900;
       line-height: 1;
       letter-spacing: 6px;
       background: linear-gradient(180deg, #fff8d6 0%, #ffd700 45%, #ff8c00 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 25px rgba(255, 196, 0, 0.45));
-      margin-bottom: 22px;
+      filter: drop-shadow(0 0 28px rgba(255, 196, 0, 0.5));
+      margin-bottom: 20px;
       animation: floatYear 3.5s ease-in-out infinite;
     }
 
@@ -121,54 +245,13 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Đồng hồ đếm ngược */
-    .countdown-label {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 2.5px;
-      color: rgba(255, 255, 255, 0.75);
-      margin-bottom: 14px;
-    }
-
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      max-width: 520px;
-      margin: 0 auto 28px;
-    }
-
-    .time-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      border-radius: 16px;
-      padding: 14px 8px;
-      box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.05);
-    }
-
-    .time-box span {
-      display: block;
-      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
-      font-weight: 900;
-      color: #fff3b0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .time-box small {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.7);
-    }
-
     .celebrate-banner {
-      display: none;
-      margin: 10px auto 26px;
+      margin: 8px auto 24px;
       padding: 14px 20px;
       border-radius: 16px;
       background: linear-gradient(135deg, rgba(255, 77, 77, 0.28), rgba(255, 215, 0, 0.28));
       border: 1px solid rgba(255, 215, 0, 0.6);
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #fff3b0;
       animation: pulseGlow 2s infinite;
@@ -179,24 +262,22 @@
       50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.7); }
     }
 
-    /* Hộp lời chúc */
     .wish-box {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       border-left: 4px solid #ffd700;
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       margin: 0 auto 26px;
-      min-height: 84px;
+      min-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: #f3f3f3;
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #f6f6f6;
       transition: opacity 0.3s ease;
     }
 
-    /* Các nút hành động */
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -243,19 +324,19 @@
 
     .hint {
       margin-top: 22px;
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.58);
     }
 
     @media (max-width: 480px) {
       .container {
-        padding: 30px 18px;
+        padding: 32px 18px;
       }
       .countdown {
         gap: 8px;
       }
       .time-box {
-        padding: 10px 4px;
+        padding: 12px 4px;
       }
     }
   </style>
@@ -269,13 +350,12 @@
   </div>
 
   <main class="container">
-    <div class="date-badge">01 • 01 • 2027</div>
-    <h2 class="subtitle">Chúc Mừng Năm Mới</h2>
-    <h1 class="year-title">2027</h1>
+    <!-- GIAI ĐOẠN 1: CHỈ HIỂN THỊ ĐỒNG HỒ ĐẾM NGƯỢC -->
+    <section id="waitingView">
+      <div class="wait-badge">⏳ ĐẾM NGƯỢC GIAO THỪA</div>
+      <h1 class="wait-title">Sắp bước sang ngày 01/01/2027</h1>
 
-    <div id="countdownSection">
-      <p class="countdown-label">Đếm ngược đến giao thừa 2027</p>
-      <div class="countdown">
+      <div class="countdown" id="countdownGrid">
         <div class="time-box">
           <span id="days">00</span>
           <small>Ngày</small>
@@ -293,22 +373,32 @@
           <small>Giây</small>
         </div>
       </div>
-    </div>
 
-    <div class="celebrate-banner" id="celebrateBanner">
-      🎉 CHÀO ĐÓN NĂM MỚI 2027 RỰC RỠ & HẠNH PHÚC! 🎉
-    </div>
+      <p class="wait-note">
+        🔒 Nội dung đặc biệt và lời chúc năm mới đang được khóa.<br>
+        Trang web sẽ tự động mở đầy đủ vào đúng <strong>00:00:00 ngày 01/01/2027</strong>!
+      </p>
+    </section>
 
-    <div class="wish-box" id="wishBox">
-      Chúc bạn và gia đình một năm mới 2027 thật nhiều sức khỏe, bình an, vạn sự như ý và gặt hái thật nhiều thành công rực rỡ! ✨
-    </div>
+    <!-- GIAI ĐOẠN 2: CHỈ HIỆN FULL ĐẦY ĐỦ KHI CHẠM MỐC 00:00:00 1/1/2027 -->
+    <section id="celebrationView">
+      <div class="date-badge">01 • 01 • 2027</div>
+      <h2 class="subtitle">Chúc Mừng Năm Mới</h2>
+      <h1 class="year-title">2027</h1>
 
-    <div class="actions">
-      <button class="btn-primary" id="wishBtn">🎁 Nhận lời chúc mới</button>
-      <button class="btn-secondary" id="burstBtn">🎆 Bắn loạt pháo hoa</button>
-    </div>
+      <div class="celebrate-banner">
+        🎉 CHÀO ĐÓN NĂM MỚI 2027 RỰC RỠ & HẠNH PHÚC! 🎉
+      </div>
 
-    <p class="hint">Mẹo: Chạm hoặc nhấn vào bầu trời đêm để tự tay bắn pháo hoa!</p>
+      <div class="wish-box" id="wishBox"></div>
+
+      <div class="actions">
+        <button class="btn-primary" id="wishBtn">🎁 Nhận lời chúc mới</button>
+        <button class="btn-secondary" id="burstBtn">🎆 Bắn loạt pháo hoa</button>
+      </div>
+
+      <p class="hint">Mẹo: Chạm hoặc nhấn vào bầu trời đêm để tự tay bắn pháo hoa!</p>
+    </section>
   </main>
 
   <script>
@@ -327,39 +417,62 @@
     ];
 
     let lastWishIndex = -1;
+    let isNewYear = false;
+
+    const waitingView = document.getElementById("waitingView");
+    const celebrationView = document.getElementById("celebrationView");
+    const countdownGrid = document.getElementById("countdownGrid");
     const wishBox = document.getElementById("wishBox");
     const wishBtn = document.getElementById("wishBtn");
 
-    wishBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
+    function showRandomWish(instant = false) {
       let idx;
       do {
         idx = Math.floor(Math.random() * wishes.length);
       } while (idx === lastWishIndex);
       lastWishIndex = idx;
 
+      if (instant) {
+        wishBox.textContent = wishes[idx];
+        return;
+      }
+
       wishBox.style.opacity = 0;
       setTimeout(() => {
         wishBox.textContent = wishes[idx];
         wishBox.style.opacity = 1;
       }, 220);
+    }
 
-      // Bắn thêm 1 quả pháo hoa chúc mừng
+    wishBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!isNewYear) return;
+      showRandomWish();
       launchFirework(Math.random() * width * 0.7 + width * 0.15, Math.random() * height * 0.35 + height * 0.1);
     });
 
     // ==========================================
-    // 2. ĐỒNG HỒ ĐẾM NGƯỢC ĐẾN 01/01/2027 00:00:00
+    // 2. ĐỒNG HỒ ĐẾM NGƯỢC & TỰ ĐỘNG MỞ FULL
     // ==========================================
     const targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
     const daysEl = document.getElementById("days");
     const hoursEl = document.getElementById("hours");
     const minutesEl = document.getElementById("minutes");
     const secondsEl = document.getElementById("seconds");
-    const countdownSection = document.getElementById("countdownSection");
-    const celebrateBanner = document.getElementById("celebrateBanner");
 
-    let isNewYear = false;
+    function openFullCelebration() {
+      isNewYear = true;
+      document.title = "🎉 Chúc Mừng Năm Mới 2027!";
+      document.body.classList.add("celebrating");
+
+      // Ẩn màn hình chờ, hiện toàn bộ giao diện chúc mừng
+      waitingView.style.display = "none";
+      celebrationView.classList.add("show");
+
+      // Hiển thị lời chúc đầu tiên và bắn loạt pháo hoa chào mừng hoành tráng
+      showRandomWish(true);
+      launchSalvo(12);
+    }
 
     function updateCountdown() {
       const now = Date.now();
@@ -367,10 +480,7 @@
 
       if (diff <= 0) {
         if (!isNewYear) {
-          isNewYear = true;
-          countdownSection.style.display = "none";
-          celebrateBanner.style.display = "block";
-          launchSalvo(10);
+          openFullCelebration();
         }
         return;
       }
@@ -384,10 +494,12 @@
       hoursEl.textContent = String(hours).padStart(2, "0");
       minutesEl.textContent = String(minutes).padStart(2, "0");
       secondsEl.textContent = String(seconds).padStart(2, "0");
-    }
 
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
+      // Hiệu ứng nhấp nháy trong 10 giây cuối cùng
+      if (diff <= 11000) {
+        countdownGrid.classList.add("final-countdown");
+      }
+    }
 
     // ==========================================
     // 3. ÂM THANH PHÁO HOA (WEB AUDIO API)
@@ -437,7 +549,7 @@
     }
 
     // ==========================================
-    // 4. HIỆU ỨNG PHÁO HOA & BẦU TRỜI SAO CANVAS
+    // 4. BẦU TRỜI SAO, SAO BĂNG & PHÁO HOA CANVAS
     // ==========================================
     const canvas = document.getElementById("fireworksCanvas");
     const ctx = canvas.getContext("2d");
@@ -446,12 +558,13 @@
     let height = (canvas.height = window.innerHeight);
 
     const stars = [];
+    const shootingStars = [];
     const rockets = [];
     const particles = [];
 
     function initStars() {
       stars.length = 0;
-      const count = Math.min(120, Math.floor((width * height) / 12000));
+      const count = Math.min(140, Math.floor((width * height) / 11000));
       for (let i = 0; i < count; i++) {
         stars.push({
           x: Math.random() * width,
@@ -471,14 +584,46 @@
 
     initStars();
 
+    // Sao băng nhẹ nhàng trong lúc chờ giao thừa
+    class ShootingStar {
+      constructor() {
+        this.x = Math.random() * width * 0.8 + width * 0.2;
+        this.y = Math.random() * height * 0.35;
+        this.len = 70 + Math.random() * 60;
+        this.speed = 9 + Math.random() * 5;
+        this.alpha = 1;
+      }
+
+      update() {
+        this.x -= this.speed;
+        this.y += this.speed * 0.45;
+        this.alpha -= 0.02;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        const grad = ctx.createLinearGradient(this.x, this.y, this.x + this.len, this.y - this.len * 0.45);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x + this.len, this.y - this.len * 0.45);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     const colors = [
-      "#ffd700", // Vàng kim
-      "#ff4d6d", // Đỏ hồng
-      "#00f5d4", // Xanh ngọc
-      "#ff9f1c", // Cam rực
-      "#c77dff", // Tím neon
-      "#4cc9f0", // Xanh dương sáng
-      "#ffffff"  // Trắng ánh sao
+      "#ffd700",
+      "#ff4d6d",
+      "#00f5d4",
+      "#ff9f1c",
+      "#c77dff",
+      "#4cc9f0",
+      "#ffffff"
     ];
 
     class Rocket {
@@ -588,22 +733,23 @@
       }
     }
 
-    // Nút bắn loạt pháo hoa
     document.getElementById("burstBtn").addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!isNewYear) return;
       launchSalvo(7);
     });
 
-    // Click/chạm nền trời để tự bắn pháo hoa
+    // Chỉ cho phép chạm màn hình bắn pháo hoa khi đã sang năm mới
     canvas.addEventListener("pointerdown", (e) => {
+      if (!isNewYear) return;
       launchFirework(e.clientX, e.clientY);
     });
 
-    // Tự động bắn pháo hoa theo chu kỳ
     let autoTimer = 0;
+    let shootingTimer = 0;
+
     function animate() {
-      // Tạo vệt mờ mượt mà cho pháo hoa
-      ctx.fillStyle = "rgba(8, 9, 24, 0.22)";
+      ctx.fillStyle = isNewYear ? "rgba(8, 9, 24, 0.22)" : "rgba(6, 7, 20, 0.35)";
       ctx.fillRect(0, 0, width, height);
 
       // Vẽ sao lấp lánh
@@ -616,32 +762,45 @@
         ctx.fill();
       }
 
-      // Cập nhật tên lửa pháo hoa
-      for (let i = rockets.length - 1; i >= 0; i--) {
-        rockets[i].update();
-        rockets[i].draw();
-        if (rockets[i].exploded) rockets.splice(i, 1);
-      }
+      if (!isNewYear) {
+        // Trước giao thừa: chỉ có bầu trời sao & sao băng êm dịu
+        shootingTimer++;
+        if (shootingTimer > 150 && Math.random() < 0.03) {
+          shootingStars.push(new ShootingStar());
+          shootingTimer = 0;
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          shootingStars[i].update();
+          shootingStars[i].draw();
+          if (shootingStars[i].alpha <= 0) shootingStars.splice(i, 1);
+        }
+      } else {
+        // Đúng giờ giao thừa: pháo hoa rực rỡ
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          rockets[i].update();
+          rockets[i].draw();
+          if (rockets[i].exploded) rockets.splice(i, 1);
+        }
 
-      // Cập nhật tia sáng pháo hoa
-      for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].update();
-        particles[i].draw();
-        if (particles[i].alpha <= 0) particles.splice(i, 1);
-      }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].alpha <= 0) particles.splice(i, 1);
+        }
 
-      autoTimer++;
-      const interval = isNewYear ? 24 : 52;
-      if (autoTimer >= interval) {
-        launchFirework();
-        autoTimer = 0;
+        autoTimer++;
+        if (autoTimer >= 26) {
+          launchFirework();
+          autoTimer = 0;
+        }
       }
 
       requestAnimationFrame(animate);
     }
 
-    // Khởi chạy với một loạt pháo hoa chào mừng
-    launchSalvo(4);
+    // Kiểm tra thời gian mỗi 250ms để bung giao diện chính xác ngay khoảnh khắc 00:00:00
+    setInterval(updateCountdown, 250);
+    updateCountdown();
     animate();
   </script>
 </body>
